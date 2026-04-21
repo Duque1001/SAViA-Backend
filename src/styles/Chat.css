@@ -1,0 +1,200 @@
+/* INPUT DEL CHAT */
+
+/* Contenedor del input y botón */
+.input-container {
+    display: flex; /* Coloca input y botón en línea */
+    gap: 10px; /* Espacio entre elementos */
+    width: 90%;
+}
+
+/* Estilo del campo de texto */
+.input-container input {
+    flex: 1; /* Ocupa todo el espacio disponible */
+    padding: 12px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+/* Estilo del botón de enviar */
+.input-container button {
+    padding: 0 20px;
+    border-radius: 20px;
+    border: none;
+    /* background-color: #F49A20; */
+    /* color: white; */
+    background: var(--clr-sidebar-btn); 
+    color: var(--clr-sidebar-text);      
+    cursor: pointer;
+}
+
+
+/* CONTENEDOR PRINCIPAL DEL CHAT */
+
+.chat-container {
+    display: flex !important;
+    flex-direction: column !important; /* Mensajes en columna */
+    align-items: stretch;
+    width: 100%;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    padding: 16px;
+    background-color: #fff !important;
+    height: 100%;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    overflow-y: auto; /* Permite scroll vertical */
+    margin-bottom: 10px;
+    gap: 4px;
+}
+
+/* Altura mínima del chat en pantallas altas */
+@media (min-height: 700px) {
+    .chat-container {
+        min-height: 60vh;
+    }
+}
+
+
+/* MENSAJES */
+
+/* Estilo base de cada mensaje */
+.message {
+    display: inline-block;
+    max-width: 70%; /* Limita ancho del mensaje */
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Mensajes del BOT (lado izquierdo) */
+.message.bot {
+    align-self: flex-start !important;
+    background-color: #f2f2f2;
+    color: #000;
+    border-top-left-radius: 4px;
+}
+
+/* Mensajes del USUARIO (lado derecho) */
+.message.user {
+    align-self: flex-end !important;
+    /* background-color: #5B2B81; */
+    /* color: #ffffff; */
+    background-color: var(--clr-logout-btn);
+    color: var(--clr-logout-text);
+    border-top-right-radius: 4px;
+}
+
+/* Contenedor del contenido del mensaje */
+.message-content {
+    width: 100%;
+}
+
+
+/* TEXTO EN MODO "TYPING" */
+
+.typing-content {
+    white-space: normal;
+    word-break: break-word; /* Evita overflow de texto */
+    line-height: 1.55;
+}
+
+/* Cursor animado durante el tipeo */
+.typing-cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+}
+
+/* Animación del cursor */
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* CONTENIDO MARKDOWN */
+
+.markdown-content {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.55;
+}
+
+/* Espaciado de párrafos */
+.markdown-content p {
+    margin: 0 0 10px 0;
+}
+
+.markdown-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Listas */
+.markdown-content ul,
+.markdown-content ol {
+    margin: 8px 0 8px 20px;
+    padding-left: 18px;
+}
+
+.markdown-content li {
+    margin-bottom: 6px;
+}
+
+/* Texto en negrita */
+.markdown-content strong {
+    font-weight: 700;
+}
+
+
+/* ANIMACIÓN "BOT PENSANDO" */
+
+/* Animación del mensaje cuando el bot está pensando */
+.message.thinking {
+    animation: pulseThinking 0.9s ease-in-out infinite;
+    transform-origin: left center;
+    will-change: transform, opacity;
+}
+
+/* Estilo visual del mensaje thinking */
+.message.bot.thinking {
+    background-color: #ececec;
+    font-style: italic;
+}
+
+/* Animación de pulso del contenedor */
+@keyframes pulseThinking {
+    0% {
+        opacity: 0.35;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+    100% {
+        opacity: 0.35;
+        transform: scale(1);
+    }
+}
+
+/* Animación del texto cuando el bot está pensando */
+.message.thinking .message-content,
+.message.thinking .typing-content {
+    animation: pulseTextThinking 0.9s ease-in-out infinite;
+}
+
+/* Animación de pulso del texto */
+@keyframes pulseTextThinking {
+    0% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.45;
+    }
+}

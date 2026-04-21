@@ -1,0 +1,153 @@
+/* VARIABLES GLOBALES */
+   :root {
+    --clr-header: #5b2b82; /* color del header */
+    --clr-bg: #ffffff;     /* fondo general */
+    --clr-text: #222;      /* texto base */
+    --clr-accent: #440C6C; /* color base botones (antiguo logout) */
+    --clr-accent-dark: #d89f00; /* hover antiguo */
+}
+
+
+/* HEADER */
+
+.header {
+    position: sticky; /* fijo al hacer scroll */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100; /* encima del resto */
+    width: 100; 
+    margin: 0;
+    height: 64px;
+    background: var(--clr-header); /* color dinámico */
+    color: #fff;
+    display: flex;
+    justify-content: space-between; /* separa lados */
+    align-items: center;
+    padding: 0 16px;
+}
+
+
+/* LADO IZQUIERDO */
+
+/* .header__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    height: 30px;
+    width: auto;
+} */
+
+.header__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-container {
+    height: 100px;
+    width: 200px;          /* ajusta según quieras */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* o center */
+    flex-shrink: 0;
+}
+
+.header-logo {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
+
+
+
+/* BOTÓN MENÚ (HAMBURGUESA)*/
+
+.menu-toggle {
+    display: none; /* oculto en desktop */
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    border: none;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+
+/* LADO DERECHO */
+
+.header__right {
+    margin-left: auto; /* empuja a la derecha */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.welcome {
+    font-size: 12px;
+    opacity: 0.95; /* leve transparencia */
+}
+
+
+/* BOTONES GENERALES */
+
+.btn {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* BOTÓN LOGOUT (ANTIGUO) */
+
+.btn--logout {
+    background: var(--clr-accent); /* color antiguo */
+    color: #fff;
+    font-size: 12px;
+}
+
+.btn--logout:hover {
+    background: var(--clr-accent-dark); /* hover antiguo */
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: inline-block; /* visible en mobile */
+    }
+}
+
+
+/* NUEVO SISTEMA DINÁMICO (CONFIGURACIÓN) */
+:root {
+    --clr-logout-btn: #4B0F6B;   /* fondo dinámico botón */
+    --clr-logout-text: #ffffff;  /* texto dinámico */
+}
+
+/* Sobrescribe estilos anteriores del botón */
+.btn--logout {
+    background-color: var(--clr-logout-btn); /* color configurable */
+    color: var(--clr-logout-text) !important; /* fuerza prioridad */
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    transition: all 0.3s ease;
+}
+
+/* Hover moderno */
+.btn--logout:hover {
+    color: var(--clr-logout-text) !important;
+    opacity: 0.9;
+    transform: translateY(-1px); /* efecto elevación */
+}
